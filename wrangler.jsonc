@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anansi",
+  "main": "apps/web/src/worker.ts",
+  "compatibility_date": "2026-09-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  // Per-Cloudflare-location protection; separate budgets preserve import retries.
+  // Change namespace IDs if another Worker uses them in this account.
+  "ratelimits": [
+    { "name": "LOGIN_RATE_LIMITER", "namespace_id": "10971001", "simple": { "limit": 20, "period": 60 } },
+    { "name": "INGEST_RATE_LIMITER", "namespace_id": "10971002", "simple": { "limit": 600, "period": 60 } },
+    { "name": "MCP_RATE_LIMITER", "namespace_id": "10971003", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "anansi-db",
+      "database_id": "4074ff94-6142-4827-af81-d51cfd67d84f",
+      "migrations_dir": "packages/db/drizzle",
+      "migrations_table": "d1_migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "anansi-media","preview_bucket_name": "anansi-media"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  // The Deploy button asks for these index properties separately; enter
+  // 384 dimensions and cosine to match @cf/baai/bge-small-en-v1.5.
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "anansi-vectors"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  }
+}

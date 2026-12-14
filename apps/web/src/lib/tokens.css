@@ -1,0 +1,103 @@
+/* Shared palette and typography live in packages/ui/src/styles/graphite.css. */
+
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+
+.scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
+.scroll::-webkit-scrollbar { width: 10px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--edge-strong); border-radius: 6px; border: 3px solid var(--ink); }
+.scroll::-webkit-scrollbar-track { background: transparent; }
+
+.mono { font-family: var(--mono); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/*
+ * The header the library scrolls under.
+ *
+ * Blur needs something behind it, so this is sticky inside the scroller rather
+ * than fixed above it — a translucent bar over a flat background is just a
+ * lighter background. The tint stays heavy enough that text stays readable
+ * with a photograph passing underneath, which is the case a lighter glass
+ * fails.
+ *
+ * The hairline is a gradient rather than a border: a hard line under a
+ * translucent surface reads as a seam, and this fades out at the edges.
+ */
+.glass {
+  background: color-mix(in srgb, var(--ink) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--line) 12%,
+      var(--line) 88%,
+      transparent
+    )
+    1;
+}
+
+/* Without backdrop-filter the tint alone would let content show through. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--ink); }
+}
+
+/*
+ * Loading placeholders.
+ *
+ * A sweep rather than a pulse: opacity blinking on a dark theme reads as
+ * something failing to render, while a highlight travelling across the shape
+ * reads as work in progress. The gradient is only a few percent lighter than
+ * the card it sits on — a skeleton that shouts is worse than the wait.
+ */
+.bone {
+  background-color: var(--raised);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #ffffff0a 40%,
+    #ffffff12 50%,
+    #ffffff0a 60%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: sweep 1.5s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from { background-position: 140% 0; }
+  to { background-position: -40% 0; }
+}
+
+/*
+ * Motion is a preference, not a decoration. Without the sweep the shape still
+ * says "something belongs here", which is the part that matters.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .bone { animation: none; background-image: none; }
+}
+
+/* Announced, never drawn. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

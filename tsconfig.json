@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "target": "ESNext",
+    "module": "Preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+
+    "types": ["bun", "node"]
+  },
+  "include": ["worker-configuration.d.ts", "apps/*/src/**/*.ts", "packages/*/src/**/*.ts", "packages/*/*.config.ts", "packages/*/scripts/**/*.ts", "apps/*/scripts/**/*.ts", "scripts/**/*.ts"]
+}

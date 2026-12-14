@@ -1,0 +1,16 @@
+{
+  "name": "@anansi/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./catalog": "./src/catalog.ts"
+  },
+  "dependencies": {
+    "@anansi/db": "workspace:*",
+    "@anansi/sources": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.31.0",
+    "zod": "^4.5.4"
+  }
+}

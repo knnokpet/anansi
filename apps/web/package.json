@@ -1,0 +1,42 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:cloudflare": "vite build --config vite.cloudflare.config.ts",
+    "serve": "vite preview",
+    "dev:bare": "vite dev",
+    "dev:cloudflare": "vite dev --config vite.cloudflare.config.ts --host 127.0.0.1 --port 8787 --strictPort"
+  },
+  "dependencies": {
+    "@anansi/db": "workspace:*",
+    "@anansi/mcp": "workspace:*",
+    "@anansi/sources": "workspace:*",
+    "@anansi/ui": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.31.0",
+    "@node-oauth/oauth2-server": "5.3.1",
+    "@simplewebauthn/browser": "13.2.2",
+    "@simplewebauthn/server": "13.2.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-query": "^5.101.4",
+    "@tanstack/react-router": "^1.170.18",
+    "@tanstack/react-start": "^1.168.32",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sonner": "catalog:",
+    "tailwindcss": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.60.1",
+    "@tanstack/react-router-devtools": "^1.167.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.0.4",
+    "jsdom": "^30.0.0",
+    "typescript": "catalog:",
+    "vite": "^8.1.5"
+  }
+}
